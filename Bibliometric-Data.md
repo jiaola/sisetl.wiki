@@ -1,5 +1,3 @@
-# Bilbiometric data
-
 Here're the notes for how bibliometric data are collected and processed. 
 
 ## ETL
