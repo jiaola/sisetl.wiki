@@ -10,8 +10,8 @@ db.getCollection('scopus-documents').find(
 * List all Author IDS
 ```javascript
 db.getCollection('scopus-authors').find(
-    {}, { 'coredata.prism:doi': 1 }
-).map(function(item) { return item.coredata["prism:doi"]; })
+    {}, { 'coredata.dc:identifier': 1 }
+).map(function(item) { return item.coredata["dc:identifier"]; })
 ```
 
 * Document-author pair of open access articles
@@ -38,6 +38,17 @@ db.getCollection("scopus-documents").find(
 ).count()
 ```
 
+* Count number of open access articles in a year 
+```javascript
+db.getCollection('scopus-documents').aggregate([
+  { $match: { "coredata.openaccess": "1" } },
+  { $match: { 
+      "coredata.prism:coverDate": { $gte: "2017-01-01", $lt: "2018-01-01" }
+  }}, 
+  { $count: "total" }, 
+])
+```
+
 ## Convert data in MongoDB
 
 * Convert coverDate from string to date, and create indexes. 
@@ -57,3 +68,12 @@ db.getCollection("collection").renameCollection("scopus-documents", true)
 db.getCollection("scopus-documents").createIndex({"sis.pubdate":1} )
 db.getCollection("scopus-documents").createIndex({"sis.pubdate":-1} )
 ```
+* Remove a field in all documents
+```javascript
+db.getCollection("scopus-documents").update({}, {$unset: {"sis": 1}}, {multi: true})
+```
+
+* 
+
+
+
