@@ -16,14 +16,20 @@ In the end, the authors data are stored in two MongoDB collections: `sisbib.jhu-
 
 TODO: 
 * Search for scopus IDs for the authors in `rpt.CensusFaculty` whose JHED is not mapped to any scopus ID. 
-* Use LDAP, download the information of the JHED IDs that don't exist in teh `rpt.CensusFaculty` table. 
+* Use LDAP, download the information of the JHED IDs that don't exist in the `rpt.CensusFaculty` table. 
 
 
 ### Articles data
 
 #### Articles data in Faculty Force
 
-In the FF database, the articles data are stored in the Scopus.Articles and Scopus.ArticleAbstractXmls tables. The Scopus.Articles table contains data that were extracted from the XML and the Scopus.ArticleAbstractXmls table contains the original data downloaded from Scopus. The article-author relationship is captured in the Scopus.ArticleAuthors table. 
+In the FF database, the articles data are stored in the Scopus.Articles and Scopus.ArticleAbstractXmls tables. The Scopus.Articles table contains data that were extracted from the XML and the Scopus.ArticleAbstractXmls table is supposed to contain the original data downloaded from Scopus. However, based on observation in May 2019, that table only have the authors data of the articles. The articles coredata are stripped out. 
+
+This query could be used to extract all the article IDs by a year: 
+
+```sql
+SELECT ScopusId FROM Scopus.Articles WHERE PubDate >= '2006-01-01 00:00:00' AND PubDate < '2007-01-01 00:00:00';
+```
 
 TODO: 
 * Write a MongoDB query to find all publications by JHU authors while they're employed by JHU. 
