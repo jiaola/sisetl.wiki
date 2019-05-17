@@ -8,6 +8,8 @@ The reason of choosing MongoDB is to keep the unstructured data format and avoid
 
 ### Authors data
 
+#### Authors data in Faculty Force
+
 Authors data were downloaded from FF, LDAP and Scopus. In FF, there are over 5k faculty data in the table (`rpt.CensusFaculty`) with information such as hiring date, position, department and school. However, only appromixately half of faculty JHED IDs are mapped to one or more scopus IDs. There's also a mapping table (`Scopus.AuthorMap`) that maps Scopus IDs to JHED IDs. About 50% of the JHED IDs in the `Scopus.AuthorMap` table don't appear in `rpt.CensusFaculty`. 
 
 In the end, the authors data are stored in two MongoDB collections: `sisbib.jhu-authors` and `sisbib.scopus-authors`. `sisbib.jhu-authors` contains data from FF. The other collection contains data downloaded directly from the scopus `author` api using Scopus IDs.
@@ -18,6 +20,10 @@ TODO:
 
 
 ### Articles data
+
+#### Articles data in Faculty Force
+
+In the FF database, the articles data are stored in the Scopus.Articles and Scopus.ArticleAbstractXmls tables. The Scopus.Articles table contains data that were extracted from the XML and the Scopus.ArticleAbstractXmls table contains the original data downloaded from Scopus. The article-author relationship is captured in the Scopus.ArticleAuthors table. 
 
 TODO: 
 * Write a MongoDB query to find all publications by JHU authors while they're employed by JHU. 
