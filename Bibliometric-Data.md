@@ -28,7 +28,9 @@ In the FF database, the articles data are stored in the Scopus.Articles and Scop
 This query could be used to extract all the article IDs by a year: 
 
 ```sql
-SELECT ScopusId FROM Scopus.Articles WHERE PubDate >= '2006-01-01 00:00:00' AND PubDate < '2007-01-01 00:00:00';
+SELECT ScopusId FROM Scopus.Articles 
+WHERE PubDate >= '2006-01-01 00:00:00' 
+AND PubDate < '2007-01-01 00:00:00';
 ```
 
 TODO: 
